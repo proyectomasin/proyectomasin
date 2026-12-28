@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página en proceso</title>
+<meta name="description" content="Página en proceso.">
+<style>
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("fonts/HankenGrotesk-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("fonts/HankenGrotesk-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("fonts/Newsreader-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("fonts/Newsreader-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #ffffff;
+    --fg: #1b1b1b;
+    --mute: #6e6e6e;
+    --line: #d9d9d9;
+    --gap: 22px;
+    --cap-h: 37px;
+    --text-top: 15px;
+    --img-w: 58.6%;
+    --img-h: calc(100cqw * 0.586 * 403 / 538);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* Pantalla inicial: página en obras */
+  .obras {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 14.5px;
+    font-weight: 700;
+  }
+  .aviso {
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .aviso:focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 2px;
+  }
+  .puntos span { animation: punto 1.6s ease-in-out infinite both; }
+  .puntos span:nth-child(2) { animation-delay: .2s; }
+  .puntos span:nth-child(3) { animation-delay: .4s; }
+  @keyframes punto {
+    0%, 15% { opacity: 0; }
+    30%, 70% { opacity: 1; }
+    85%, 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .puntos span { animation: none; }
+  }
+
+  /* Ventana de acceso */
+  .acceso {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    width: min(340px, calc(100vw - 32px));
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 14.5px;
+  }
+  .acceso::backdrop { background: rgba(255, 255, 255, 0.85); }
+  .acceso .banda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 19px;
+    padding: 0 3px;
+    background: var(--line);
+    font-size: 12px;
+    line-height: 14.5px;
+    font-weight: 700;
+  }
+  .acceso .cerrar-acceso {
+    all: unset;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 12px;
+    line-height: 14.5px;
+  }
+  .acceso .cerrar-acceso:focus-visible { outline: 1px solid var(--fg); outline-offset: 1px; }
+  .acceso .dentro {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-top: 0;
+  }
+  .acceso .campo { margin: 0 0 14.5px; }
+  .acceso .etiqueta-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .acceso label { display: block; font-size: 12px; font-weight: 700; }
+  .acceso input {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 14px;
+  }
+  .acceso input:focus {
+    outline: none;
+    border-color: var(--fg);
+  }
+  .acceso .mostrar-pass {
+    all: unset;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--mute);
+    text-decoration: underline;
+  }
+  .acceso .mostrar-pass:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+  .acceso .error {
+    min-height: 14.5px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    line-height: 14.5px;
+    color: #a40000;
+  }
+  .acceso .entrar {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--fg);
+    border-radius: 0;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .acceso .entrar:hover { background: var(--bg); color: var(--fg); }
+  .acceso .entrar:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .split[hidden] { display: none; }
+
+  .half {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    color: var(--fg);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overflow-x: hidden;
+    min-width: 0;
+  }
+  .half::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .half:focus { outline: none; }
+
+  /* Izquierda: fotos con pie y ficha */
+  .left {
+    container-type: inline-size;
+    padding: 0 0 var(--gap);
+    font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 14.5px;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: var(--img-w) minmax(0, 1fr);
+    column-gap: 6px;
+    align-items: start;
+    margin: 0;
+    padding-top: var(--gap);
+  }
+  .item figure { margin: 0; }
+  .contacto {
+    height: 19px;
+    padding: 3px 0 0 3px;
+    font-size: 12px;
+    line-height: 14.5px;
+    font-weight: 700;
+  }
+  .contacto + .item {
+    border-top: 1px solid var(--line);
+    padding-top: 5px;
+  }
+  .contacto button { all: unset; cursor: pointer; }
+  .contacto button:hover { text-decoration: underline; }
+  .contacto button:focus-visible { text-decoration: underline; outline: 1px solid var(--fg); outline-offset: 2px; }
+
+  .ventana {
+    position: fixed;
+    inset: auto;
+    top: env(safe-area-inset-top, 0px);
+    left: 0;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--fg);
+    width: min(340px, calc(100vw - 32px));
+    font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 14.5px;
+  }
+  .ventana::backdrop { background: rgba(255, 255, 255, 0.85); }
+  .ventana .banda {
+    height: 19px;
+    padding: 3px 0 0 3px;
+    background: var(--line);
+    font-size: 12px;
+    line-height: 14.5px;
+    font-weight: 700;
+  }
+  .ventana .dentro { padding: 16px; border: 1px solid var(--line); border-top: 0; }
+  .ventana p { margin: 0 0 14.5px; }
+  .ventana p:last-child { margin-bottom: 0; }
+  .ventana a { color: inherit; text-decoration: underline; }
+  .ventana .cerrar { all: unset; cursor: pointer; text-decoration: underline; }
+  .ventana .insta { position: relative; }
+  .ventana .insta .cerrar { position: absolute; bottom: 0; right: 0; }
+  .ventana .cerrar:focus-visible, .ventana a:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+  .item + .item {
+    margin-top: calc(2 * 14.5px + 17px);
+    padding-top: calc(var(--gap) - 17px);
+    border-top: 1px solid var(--line);
+  }
+  .item .foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 538 / 403;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  .item figcaption {
+    min-height: 32.5px; /* texto (14,5 px) + 15 px arriba + 2 px abajo + 1 px de línea; crece si salta de línea */
+    margin-bottom: calc(var(--cap-h) - 32.5px);
+    padding: var(--text-top) 0 2px 3px;
+    border-bottom: 1px solid var(--line);
+  }
+  .info {
+    padding-right: 16px;
+    margin-top: calc(var(--img-h) + var(--text-top));
+  }
+  .info p { margin: 0 0 14.5px; }
+  .info p:last-child { margin-bottom: 0; }
+  .ver { all: unset; cursor: pointer; text-decoration: underline; }
+  .ver:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+
+  /* Derecha: imagen a ancho completo + texto en dos columnas (sin líneas grises) */
+  .right {
+    border-left: 1px solid var(--line);
+    padding: 0 0 var(--gap);
+    font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 14.5px;
+  }
+  .cabecera-der {
+    padding: clamp(20px, 3.5vw, 36px) 16px clamp(16px, 2.5vw, 24px);
+    text-align: center;
+  }
+  .cabecera-der h1 {
+    margin: 0;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .proyecto {
+    margin: 0;
+    padding-top: var(--gap);
+  }
+  .cabecera-der + .proyecto {
+    padding-top: 0;
+  }
+  .proyecto + .proyecto {
+    margin-top: calc(2 * 14.5px + 17px);
+    padding-top: calc(var(--gap) - 17px);
+  }
+  .proyecto .foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    cursor: pointer;
+  }
+  .proyecto-texto {
+    display: grid;
+    grid-template-columns: var(--img-w) minmax(0, 1fr);
+    column-gap: 6px;
+    align-items: start;
+    padding-top: var(--text-top);
+  }
+  .proyecto-texto h2 {
+    margin: 0;
+    padding-left: 3px;
+    font-size: 14px;
+    line-height: 14.5px;
+    font-weight: 400;
+  }
+  .abrir-proyecto {
+    all: unset;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .abrir-proyecto:hover { color: var(--mute); }
+  .abrir-proyecto:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+  .info-der {
+    padding-right: 16px;
+  }
+  .info-der p { margin: 0 0 14.5px; }
+  .info-der p:last-child { margin-bottom: 0; }
+
+  /* Pantalla de detalle del proyecto */
+  .detalle {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    width: min(980px, calc(100vw - 32px));
+    max-width: none;
+    height: min(90dvh, 820px);
+    max-height: calc(100dvh - 32px);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .detalle[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .detalle::backdrop { background: rgba(255, 255, 255, 0.9); }
+  .detalle .banda {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    height: 19px;
+    padding: 0 6px;
+    background: var(--line);
+    font-size: 12px;
+    line-height: 14.5px;
+    font-weight: 700;
+  }
+  .detalle .cerrar-detalle {
+    all: unset;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 12px;
+    line-height: 14.5px;
+    flex-shrink: 0;
+  }
+  .detalle .cerrar-detalle:focus-visible { outline: 1px solid var(--fg); outline-offset: 1px; }
+  .detalle-cuerpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    scrollbar-width: thin;
+  }
+  .detalle-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  .detalle-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    background: #f5f5f5;
+    color: var(--mute);
+    font-size: 12px;
+    text-align: center;
+    padding: 16px;
+  }
+  .detalle-grid {
+    display: grid;
+    grid-template-columns: minmax(160px, 28%) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+    align-items: start;
+  }
+  .detalle-meta {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .detalle-meta > div {
+    padding: 6px 0;
+    border-top: 1px solid var(--line);
+  }
+  .detalle-meta > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .detalle-meta dt {
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+  .detalle-meta dd {
+    margin: 0;
+    color: var(--mute);
+  }
+  .detalle-titulo {
+    margin: 0 0 12px;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .detalle-info p {
+    margin: 0 0 14px;
+    max-width: 65ch;
+  }
+  .detalle-info p:last-child { margin-bottom: 0; }
+  .detalle-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .detalle-galeria img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  .detalle-pie {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 12px;
+    line-height: 14.5px;
+  }
+  .detalle-nav {
+    all: unset;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .detalle-nav:hover { color: var(--mute); }
+  .detalle-nav:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+  .detalle-contador { color: var(--mute); }
+
+  @media (max-width: 640px) {
+    .detalle {
+      width: calc(100vw - 16px);
+      height: calc(100dvh - 16px);
+      max-height: calc(100dvh - 16px);
+    }
+    .detalle-cuerpo { padding: 14px; }
+    .detalle-grid { grid-template-columns: 1fr; gap: 16px; }
+    .detalle-galeria { grid-template-columns: 1fr; }
+    .detalle-pie { padding: 8px 14px; }
+  }
+
+  @media (max-width: 560px) {
+    .item,
+    .proyecto-texto { grid-template-columns: 1fr; }
+    .info,
+    .info-der { margin-top: 12px; padding: 0 12px 0 3px; }
+    .proyecto-texto h2 { padding-right: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="obras" id="obras">
+  <button type="button" class="aviso" id="abrir-acceso">página en obras<span class="puntos" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></button>
+</div>
+
+<dialog class="acceso" id="acceso" aria-labelledby="acceso-titulo">
+  <div class="banda">
+    <span id="acceso-titulo">ACCESO</span>
+    <button type="button" class="cerrar-acceso" id="cerrar-acceso" aria-label="Cerrar">X</button>
+  </div>
+  <form class="dentro" id="form-acceso" autocomplete="off">
+    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" name="usuario" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus>
+    </div>
+    <div class="campo">
+      <div class="etiqueta-fila">
+        <label for="contrasena">Contraseña</label>
+        <button type="button" class="mostrar-pass" id="mostrar-pass">Mostrar</button>
+      </div>
+      <input type="password" id="contrasena" name="contrasena" required>
+    </div>
+    <p class="error" id="error-acceso" role="alert" aria-live="polite"></p>
+    <button type="submit" class="entrar">ENTRAR</button>
+  </form>
+</dialog>
+
+<main class="split" id="contenido" hidden>
+  <section class="half left" id="izquierda" tabindex="0" aria-label="Mitad izquierda">
+    <div class="contacto"><button type="button" class="abrir">CONTACTAME</button></div>
+    <article class="item">
+      <figure><img class="foto" src="images/tomasolro.webp" alt="Fotografía de perfil"><figcaption>Tomás Soler Rodríguez</figcaption></figure>
+      <div class="info">
+        <p>Natural de Almería, nacido en febrero de 2004, estudiante del grado de Ingeniería en Diseño Industrial y Desarrollo del Producto en la UMA.</p>
+      </div>
+    </article>
+    <article class="item">
+      <figure><img class="foto" src="images/mind.webp" alt="Fotografía de MiND" style="filter: grayscale(100%);"><figcaption>MiND: Málaga iNdustrial Design</figcaption></figure>
+      <div class="info">
+        <p>Escuela de Ingenierías Industriales<br>Universidad de Málaga<br>Andalucía, España<br>2026</p>
+        <p>Equipo competitivo de diseño industrial con diferentes propuestas como participantes en los Dyson Awards o en otros proyectos en conjunto con otras entidades malagueñas.</p>
+      </div>
+    </article>
+    <article class="item">
+      <figure><img class="foto" src="images/vicolo.webp" alt="Fotografía de Vicolo"><figcaption>Vicolo</figcaption></figure>
+      <div class="info">
+        <p>Málaga<br><br>Andalucía, España<br>2022-2024</p>
+        <p>Junto con unos compañeros de la facultad, conseguimos crear nuestra propia banda de rock consiguiendo conciertos por toda Málaga, transmitiendo sentimientos, cultura y nuestros problemas de la forma más bonita posible.</p>
+      </div>
+    </article>
+<!--    <article class="item">
+      <figure><div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div><figcaption>CAE: Club de amigos de la Energía</figcaption></figure>
+      <div class="info">
+        <p>Escuela de Ingenierías Industriales<br>Universidad de Málaga<br>Andalucía, España<br>2025</p>
+        <p>Grupo de divulgación para gente con interés en las nuevas energías y su desarrollo dentro de nuestro entorno cercano con un tono más informal que profesional.</p>
+      </div>
+    </article>
+     -->
+  </section>
+
+  <section class="half right" id="derecha" tabindex="0" aria-label="Mitad derecha">
+    <div class="cabecera-der"><h1>Proyectos académicos</h1></div>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 1</button></h2>
+        <div class="info-der"><p>Cada mitad es un contenedor con su propio desplazamiento vertical. El navegador decide a cuál enviar la rueda según dónde esté el cursor.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 1</h3>
+            <p>Cada mitad es un contenedor con su propio desplazamiento vertical. El navegador decide a cuál enviar la rueda según dónde esté el cursor.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+          <!-- Para añadir más imágenes, planos o bocetos en esta ficha, descomenta este bloque:
+          <div class="detalle-galeria">
+            <img src="images/proyecto-1-detalle-1.webp" alt="Detalle del proyecto 1">
+            <img src="images/proyecto-1-detalle-2.webp" alt="Plano o boceto del proyecto 1">
+          </div>
+          -->
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 2</button></h2>
+        <div class="info-der"><p>Al llegar al final de una mitad, el desplazamiento no se contagia a la otra ni a la página.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 2</h3>
+            <p>Al llegar al final de una mitad, el desplazamiento no se contagia a la otra ni a la página.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 3</button></h2>
+        <div class="info-der"><p>En móvil funciona igual: arrastra con el dedo sobre el lado que quieras mover.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 3</h3>
+            <p>En móvil funciona igual: arrastra con el dedo sobre el lado que quieras mover.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 4</button></h2>
+        <div class="info-der"><p>Con el teclado, pulsa Tab para enfocar una mitad y usa las flechas o Re Pág y Av Pág.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 4</h3>
+            <p>Con el teclado, pulsa Tab para enfocar una mitad y usa las flechas o Re Pág y Av Pág.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 5</button></h2>
+        <div class="info-der"><p>Cada mitad es un contenedor con su propio desplazamiento vertical. El navegador decide a cuál enviar la rueda según dónde esté el cursor.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 5</h3>
+            <p>Cada mitad es un contenedor con su propio desplazamiento vertical. El navegador decide a cuál enviar la rueda según dónde esté el cursor.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 6</button></h2>
+        <div class="info-der"><p>Al llegar al final de una mitad, el desplazamiento no se contagia a la otra ni a la página.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 6</h3>
+            <p>Al llegar al final de una mitad, el desplazamiento no se contagia a la otra ni a la página.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 7</button></h2>
+        <div class="info-der"><p>En móvil funciona igual: arrastra con el dedo sobre el lado que quieras mover.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 7</h3>
+            <p>En móvil funciona igual: arrastra con el dedo sobre el lado que quieras mover.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 8</button></h2>
+        <div class="info-der"><p>Con el teclado, pulsa Tab para enfocar una mitad y usa las flechas o Re Pág y Av Pág.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 8</h3>
+            <p>Con el teclado, pulsa Tab para enfocar una mitad y usa las flechas o Re Pág y Av Pág.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 9</button></h2>
+        <div class="info-der"><p>Cada mitad es un contenedor con su propio desplazamiento vertical. El navegador decide a cuál enviar la rueda según dónde esté el cursor.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 9</h3>
+            <p>Cada mitad es un contenedor con su propio desplazamiento vertical. El navegador decide a cuál enviar la rueda según dónde esté el cursor.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 10</button></h2>
+        <div class="info-der"><p>Al llegar al final de una mitad, el desplazamiento no se contagia a la otra ni a la página.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 10</h3>
+            <p>Al llegar al final de una mitad, el desplazamiento no se contagia a la otra ni a la página.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 11</button></h2>
+        <div class="info-der"><p>En móvil funciona igual: arrastra con el dedo sobre el lado que quieras mover.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 11</h3>
+            <p>En móvil funciona igual: arrastra con el dedo sobre el lado que quieras mover.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+    <article class="proyecto">
+      <div class="foto" role="img" aria-label="Espacio reservado para una fotografía"></div>
+      <div class="proyecto-texto">
+        <h2><button type="button" class="abrir-proyecto">Sección derecha 12</button></h2>
+        <div class="info-der"><p>Con el teclado, pulsa Tab para enfocar una mitad y usa las flechas o Re Pág y Av Pág.</p></div>
+      </div>
+      <template class="proyecto-detalle">
+        <div class="detalle-media">
+          <div class="detalle-placeholder">Espacio reservado para la imagen principal</div>
+        </div>
+        <div class="detalle-grid">
+          <dl class="detalle-meta">
+            <div><dt>Año</dt><dd>2026</dd></div>
+            <div><dt>Contexto</dt><dd>Proyecto académico</dd></div>
+            <div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div>
+            <div><dt>Herramientas</dt><dd>Por añadir</dd></div>
+          </dl>
+          <div class="detalle-info">
+            <h3 class="detalle-titulo">Sección derecha 12</h3>
+            <p>Con el teclado, pulsa Tab para enfocar una mitad y usa las flechas o Re Pág y Av Pág.</p>
+            <p>Aquí puedes ampliar toda la información de este proyecto: planteamiento, proceso de diseño, materiales, fabricación, prototipado o resultados finales.</p>
+          </div>
+        </div>
+      </template>
+    </article>
+  </section>
+</main>
+
+<dialog class="ventana" id="ventana" aria-labelledby="ventana-titulo">
+  <div class="banda" id="ventana-titulo">CONTACTAME</div>
+  <div class="dentro">
+    <p>Correo<br><a href="mailto:tomsolrod@gmail.com">tomsolrod@gmail.com</a></p>
+    <p>LinkedIn<br><a href="https://www.linkedin.com/in/tomasolro/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tomasolro</a></p>
+    <p class="insta">Instagram<button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">X</button><br><a href="https://www.instagram.com/proyectomasin" target="_blank" rel="noopener noreferrer">@proyectomasin</a></p>
+  </div>
+</dialog>
+
+<dialog class="detalle" id="detalle-proyecto" aria-labelledby="detalle-banda-titulo">
+  <div class="banda">
+    <span id="detalle-banda-titulo">PROYECTO</span>
+    <button type="button" class="cerrar-detalle" id="cerrar-detalle" aria-label="Cerrar">X</button>
+  </div>
+  <div class="detalle-cuerpo" id="detalle-cuerpo"></div>
+  <div class="detalle-pie">
+    <button type="button" class="detalle-nav" id="detalle-anterior">← Anterior</button>
+    <span class="detalle-contador" id="detalle-contador">1 / 12</span>
+    <button type="button" class="detalle-nav" id="detalle-siguiente">Siguiente →</button>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var USUARIO_OK = "bigboss";
+    var PASS_OK = "despac1toyconbuenaletr4";
+
+    var obras = document.getElementById("obras");
+    var abrirAcceso = document.getElementById("abrir-acceso");
+    var acceso = document.getElementById("acceso");
+    var cerrarAcceso = document.getElementById("cerrar-acceso");
+    var form = document.getElementById("form-acceso");
+    var inputUsuario = document.getElementById("usuario");
+    var inputPass = document.getElementById("contrasena");
+    var btnMostrar = document.getElementById("mostrar-pass");
+    var errorMsg = document.getElementById("error-acceso");
+    var contenido = document.getElementById("contenido");
+
+    abrirAcceso.addEventListener("click", function () {
+      errorMsg.textContent = "";
+      inputPass.type = "password";
+      btnMostrar.textContent = "Mostrar";
+      acceso.showModal();
+      inputUsuario.focus();
+    });
+
+    cerrarAcceso.addEventListener("click", function () { acceso.close(); });
+    acceso.addEventListener("click", function (e) { if (e.target === acceso) { acceso.close(); } });
+
+    btnMostrar.addEventListener("click", function () {
+      var visible = inputPass.type === "text";
+      inputPass.type = visible ? "password" : "text";
+      btnMostrar.textContent = visible ? "Mostrar" : "Ocultar";
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var u = inputUsuario.value.trim();
+      var p = inputPass.value;
+
+      if (u === USUARIO_OK && p === PASS_OK) {
+        errorMsg.textContent = "";
+        contenido.hidden = false;
+        document.title = "Tomás Soler Rodríguez";
+        acceso.close();
+        acceso.remove();
+        obras.remove();
+      } else {
+        errorMsg.textContent = "Usuario o contraseña incorrectos.";
+        inputPass.value = "";
+        inputPass.focus();
+      }
+    });
+
+    var d = document.getElementById("ventana");
+    document.querySelectorAll(".abrir").forEach(function (b) {
+      b.addEventListener("click", function () { d.showModal(); });
+    });
+    document.getElementById("cerrar").addEventListener("click", function () { d.close(); });
+    d.addEventListener("click", function (e) { if (e.target === d) { d.close(); } });
+
+    var proyectos = Array.prototype.slice.call(document.querySelectorAll("#derecha .proyecto"));
+    var detalle = document.getElementById("detalle-proyecto");
+    var detalleTitulo = document.getElementById("detalle-banda-titulo");
+    var detalleCuerpo = document.getElementById("detalle-cuerpo");
+    var detalleContador = document.getElementById("detalle-contador");
+    var btnCerrarDetalle = document.getElementById("cerrar-detalle");
+    var btnAnterior = document.getElementById("detalle-anterior");
+    var btnSiguiente = document.getElementById("detalle-siguiente");
+    var indiceActual = 0;
+
+    function mostrarProyecto(indice) {
+      if (!proyectos.length) { return; }
+      indiceActual = (indice + proyectos.length) % proyectos.length;
+      var card = proyectos[indiceActual];
+      var tpl = card.querySelector("template.proyecto-detalle");
+      var btnTitulo = card.querySelector(".abrir-proyecto");
+      var titulo = btnTitulo ? btnTitulo.textContent.trim() : "Proyecto " + (indiceActual + 1);
+
+      detalleTitulo.textContent = titulo.toUpperCase();
+      detalleContador.textContent = (indiceActual + 1) + " / " + proyectos.length;
+      detalleCuerpo.innerHTML = "";
+
+      if (tpl) {
+        var fragmento = tpl.content.cloneNode(true);
+        var media = fragmento.querySelector(".detalle-media");
+        var fotoCard = card.querySelector("img.foto");
+        if (media && !media.querySelector("img") && fotoCard) {
+          var imgClon = document.createElement("img");
+          imgClon.src = fotoCard.getAttribute("src");
+          imgClon.alt = fotoCard.getAttribute("alt") || titulo;
+          media.innerHTML = "";
+          media.appendChild(imgClon);
+        }
+        detalleCuerpo.appendChild(fragmento);
+      }
+
+      detalleCuerpo.scrollTop = 0;
+      if (!detalle.open) {
+        detalle.showModal();
+      }
+    }
+
+    proyectos.forEach(function (card, idx) {
+      var trigger = card.querySelector(".abrir-proyecto");
+      if (trigger) {
+        trigger.addEventListener("click", function () { mostrarProyecto(idx); });
+      }
+      var foto = card.querySelector(".foto");
+      if (foto) {
+        foto.addEventListener("click", function () { mostrarProyecto(idx); });
+      }
+    });
+
+    btnCerrarDetalle.addEventListener("click", function () { detalle.close(); });
+    btnAnterior.addEventListener("click", function () { mostrarProyecto(indiceActual - 1); });
+    btnSiguiente.addEventListener("click", function () { mostrarProyecto(indiceActual + 1); });
+    detalle.addEventListener("click", function (e) { if (e.target === detalle) { detalle.close(); } });
+    document.addEventListener("keydown", function (e) {
+      if (!detalle.open) { return; }
+      if (e.key === "ArrowLeft") { mostrarProyecto(indiceActual - 1); }
+      else if (e.key === "ArrowRight") { mostrarProyecto(indiceActual + 1); }
+    });
+  })();
+</script>
+</body>
+</html>
